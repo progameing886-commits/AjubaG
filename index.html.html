@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AjubaG — Futuristic All-in-One Toolkit</title>
+<style>
+:root{
+  --bg:#060913;
+  --bg2:#0d1324;
+  --card:rgba(18, 26, 46, 0.72);
+  --text:#eef4ff;
+  --muted:#8fa0c2;
+  --accent:#38bdf8;
+  --accent2:#818cf8;
+  --border:rgba(99, 145, 255, 0.22);
+  --danger:#ff5c77;
+  --ok:#22c55e;
+  --glow:0 0 24px rgba(56, 189, 248, 0.18);
+}
+body.light{
+  --bg:#eef3fc;
+  --bg2:#ffffff;
+  --card:rgba(255, 255, 255, 0.85);
+  --text:#0f172a;
+  --muted:#5a6782;
+  --accent:#2563eb;
+  --accent2:#7c3aed;
+  --border:rgba(37, 99, 235, 0.18);
+  --danger:#dc2626;
+  --ok:#16a34a;
+  --glow:0 8px 24px rgba(37, 99, 235, 0.12);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(56,189,248,0.14), transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(129,140,248,0.16), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(16,185,129,0.10), transparent 42%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  font-size:15px;
+  line-height:1.5;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 14px;
+  background:rgba(10, 15, 30, 0.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:60;
+  gap:8px;
+}
+body.light header{background:rgba(255, 255, 255, 0.86)}
+.header-left{display:flex; align-items:center; gap:8px}
+.brand{display:flex; align-items:center; gap:9px; cursor:pointer}
+.brand-logo{
+  width:34px; height:34px; border-radius:10px;
+  background:linear-gradient(135deg, #38bdf8, #818cf8);
+  display:grid; place-items:center;
+  box-shadow:0 0 16px rgba(56,189,248,0.45);
+  color:#fff; font-weight:800; font-size:16px;
+}
+header h1{
+  margin:0; font-size:18px; letter-spacing:1.6px;
+  background:linear-gradient(90deg, #38bdf8, #a78bfa);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+header .sub{font-size:9.5px; color:var(--muted); letter-spacing:1.3px}
+.header-actions{display:flex; align-items:center; gap:7px}
+.icon-btn{
+  width:38px; height:38px; border-radius:11px; padding:0;
+  display:grid; place-items:center;
+  background:var(--card); color:var(--text);
+  border:1px solid var(--border);
+  cursor:pointer; transition:all .2s ease;
+}
+.icon-btn:hover{border-color:var(--accent); box-shadow:var(--glow); transform:translateY(-1px)}
+.step-back-btn{display:none}
+.step-back-btn.show{display:grid}
+.home-btn{
+  display:none; align-items:center; gap:5px;
+  background:var(--card); color:var(--text);
+  border:1px solid var(--border); border-radius:11px;
+  padding:7px 11px; font-size:13px; font-weight:600; cursor:pointer;
+}
+.home-btn.show{display:inline-flex}
+.home-btn:hover{border-color:var(--accent); color:var(--accent)}
+
+main{
+  max-width:760px;
+  margin:0 auto;
+  padding:18px 14px 70px;
+}
+
+/* ===== FUTURISTIC 3-COLUMN APP GRID ===== */
+.grid-head{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:14px; padding:0 2px;
+}
+.grid-head span{
+  font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:var(--muted); font-weight:600;
+}
+.app-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:12px;
+}
+.app-tile{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px 8px 14px;
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  border-radius:18px;
+  color:var(--text);
+  cursor:pointer;
+  text-align:center;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1), border-color .22s, box-shadow .22s;
+  overflow:hidden;
+}
+.app-tile::before{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(145deg, rgba(255,255,255,0.08), transparent 55%);
+  pointer-events:none;
+}
+.app-tile:hover{
+  transform:translateY(-4px) scale(1.02);
+  border-color:var(--tile-c, var(--accent));
+  box-shadow:0 10px 28px -6px var(--tile-glow, rgba(56,189,248,0.35));
+}
+.app-tile:active{transform:scale(0.96)}
+.app-icon-wrap{
+  width:54px; height:54px;
+  border-radius:16px;
+  display:grid; place-items:center;
+  background:var(--tile-bg, linear-gradient(135deg, rgba(56,189,248,0.22), rgba(129,140,248,0.18)));
+  border:1px solid rgba(255,255,255,0.16);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), 0 6px 16px -4px var(--tile-glow, rgba(56,189,248,0.45));
+}
+.app-icon-wrap svg{
+  width:28px; height:28px;
+  filter:drop-shadow(0 0 6px var(--tile-glow, rgba(56,189,248,0.6)));
+}
+.app-label{
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.25;
+  color:var(--text);
+  word-break:break-word;
+}
+.app-num{
+  position:absolute; top:7px; left:9px;
+  font-size:10px; font-weight:700; color:var(--muted); opacity:.65;
+}
+
+/* ===== TOOL SECTIONS ===== */
+.tool{display:none; animation:fade .22s ease}
+.tool.show{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+h2{margin:0 0 6px; font-size:21px; letter-spacing:.3px}
+h3{margin:20px 0 8px; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:1.2px}
+.hint{color:var(--muted); font-size:13px; margin:4px 0 14px}
+.card{
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:15px;
+  margin-bottom:14px;
+  box-shadow:var(--glow);
+}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+label{font-size:13px; color:var(--muted); display:block; margin-bottom:4px}
+input,select,textarea,button{font-family:inherit; font-size:14px}
+input[type=text],input[type=number],input[type=password],input[type=date],select,textarea{
+  background:var(--bg2); color:var(--text); border:1px solid var(--border);
+  border-radius:10px; padding:9px 11px; outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent); box-shadow:0 0 0 2px rgba(56,189,248,0.18)}
+textarea{width:100%; min-height:95px; resize:vertical}
+button{
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  color:#fff; border:none; border-radius:10px;
+  padding:9px 15px; cursor:pointer; font-weight:600;
+  transition:opacity .15s, transform .15s;
+}
+button:active{transform:scale(0.97)}
+button:disabled{opacity:.45; cursor:not-allowed}
+button.ghost{background:var(--bg2); color:var(--text); border:1px solid var(--border)}
+button.danger{background:var(--danger)}
+button.small{padding:5px 10px; font-size:12px; border-radius:7px}
+.grow{flex:1; min-width:120px}
+.out{margin-top:10px; font-size:19px; font-weight:700; color:var(--accent); min-height:28px; word-break:break-word}
+.list{display:flex; flex-direction:column; gap:7px; margin-top:8px}
+.item{
+  display:flex; align-items:center; gap:8px; background:var(--bg2);
+  border:1px solid var(--border); border-radius:10px; padding:9px 11px; font-size:14px;
+}
+.item .txt{flex:1; word-break:break-word}
+.item.done .txt{text-decoration:line-through; color:var(--muted)}
+.empty{color:var(--muted); font-size:13px; padding:6px 0}
+
+/* Calculator */
+.calc-display{
+  background:var(--bg2); border:1px solid var(--border); border-radius:12px;
+  padding:15px; font-size:28px; text-align:right; font-weight:700;
+  overflow-x:auto; white-space:nowrap; margin-bottom:10px; min-height:62px;
+}
+.calc-keys{display:grid; grid-template-columns:repeat(4,1fr); gap:7px}
+.calc-keys button{padding:15px 0; font-size:18px; background:var(--bg2); color:var(--text); border:1px solid var(--border)}
+.calc-keys button.k-op{color:var(--accent)}
+.calc-keys button.k-fn{color:var(--danger)}
+.calc-keys button.k-eq{grid-column:span 4; background:linear-gradient(135deg, var(--accent), var(--accent2)); color:#fff; border:none}
+
+/* PDF Studio */
+.pdf-tabs{display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap}
+.pdf-tab{flex:1; min-width:95px; background:var(--bg2); color:var(--text); border:1px solid var(--border); padding:8px 10px; font-size:13px}
+.pdf-tab.active{background:linear-gradient(135deg, var(--accent), var(--accent2)); color:#fff; border:none}
+.pdf-panel{display:none}
+.pdf-panel.show{display:block}
+#pdfPages{margin-top:12px}
+.pdf-page{position:relative; display:inline-block; margin:8px 0; border:1px solid var(--border); max-width:100%}
+.pdf-page canvas{display:block; max-width:100%; height:auto}
+.pdf-overlay{position:absolute; inset:0; cursor:crosshair}
+.pdf-edit-span{
+  position:absolute; color:transparent; background:transparent;
+  cursor:text; outline:none; white-space:pre; line-height:1.1;
+  border-radius:2px; padding:0 1px;
+}
+.pdf-edit-span:hover{background:rgba(56,189,248,0.22); outline:1px dashed var(--accent)}
+.pdf-edit-span:focus, .pdf-edit-span.edited{
+  color:#000; background:#fff; outline:1px solid var(--accent); z-index:5;
+}
+.pdf-box{position:absolute; min-width:70px; min-height:24px; background:rgba(255,235,120,.35); border:1px dashed #d9a400; border-radius:4px; padding:2px 6px; z-index:6}
+.pdf-text{outline:none; min-width:60px; color:#000; font-size:14px}
+.pdf-handle{position:absolute; top:-11px; left:-11px; background:#d9a400; color:#000; border-radius:3px; font-size:12px; padding:0 5px; cursor:move; user-select:none; touch-action:none}
+.pdf-del{position:absolute; top:-11px; right:-11px; background:#d33; color:#fff; border:none; border-radius:3px; font-size:12px; padding:0 5px; cursor:pointer}
+.pdf-img-card{margin-top:10px; padding:10px; background:var(--bg2); border:1px solid var(--border); border-radius:10px; text-align:center}
+.pdf-img-card img{max-width:100%; border-radius:6px; margin-bottom:8px; display:block; margin-inline:auto}
+
+/* Time / QR / Image */
+.clock{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border)}
+.clock:last-child{border-bottom:none}
+.clock .t{font-variant-numeric:tabular-nums; font-weight:700; color:var(--accent)}
+.stopwatch{font-size:40px; font-weight:700; font-variant-numeric:tabular-nums; text-align:center; padding:10px 0}
+#qrVideo{width:100%; max-width:420px; border-radius:12px; border:1px solid var(--border); display:none; background:#000}
+#qrGenBox{margin-top:12px; background:#fff; padding:12px; border-radius:12px; display:none; width:fit-content}
+#imgCanvas{max-width:100%; border-radius:12px; border:1px solid var(--border); display:none; margin-top:10px}
+.toast{
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  color:#fff; padding:10px 18px; border-radius:12px;
+  font-size:14px; font-weight:600; z-index:999; box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+
+@media print{
+  header, .hint, .pdf-tabs, #pdfFile, #pdfPrint, .pdf-handle, .pdf-del, .toast{display:none !important}
+  main{padding:0; max-width:none}
+  .card{border:none; padding:0; background:transparent; box-shadow:none}
+  .pdf-page{border:none; page-break-after:always; margin:0}
+  .pdf-box{background:transparent; border:none}
+  .pdf-edit-span{outline:none !important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <!-- Step-by-step Back Arrow Button -->
+    <button class="icon-btn step-back-btn" id="stepBackBtn" title="Back" aria-label="Back">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+      </svg>
+    </button>
+    <div class="brand" id="brandHome">
+      <div class="brand-logo">A</div>
+      <div>
+        <h1>AjubaG</h1>
+        <div class="sub">FUTURISTIC TOOLKIT</div>
+      </div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <!-- Direct Home Button -->
+    <button class="home-btn" id="homeBtn">🏠 <span data-en="Home">होम</span></button>
+    <!-- Top-Right Settings Gear -->
+    <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HOME 3x3 FUTURISTIC GRID ================= -->
+  <section id="homeView">
+    <div class="grid-head">
+      <span data-en="All Tools (17)">सभी टूल्स (17)</span>
+      <span style="color:var(--accent)">● READY</span>
+    </div>
+    <div class="app-grid" id="appGrid">
+
+      <!-- 1. PDF Studio -->
+      <button class="app-tile" data-tool="pdf" style="--tile-c:#fb7185; --tile-glow:rgba(251,113,133,0.45); --tile-bg:linear-gradient(135deg,rgba(251,113,133,0.28),rgba(244,63,94,0.12))">
+        <span class="app-num">01</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="PDF Studio">PDF स्टूडियो</span>
+      </button>
+
+      <!-- 2. Calculator -->
+      <button class="app-tile" data-tool="calc" style="--tile-c:#38bdf8; --tile-glow:rgba(56,189,248,0.45); --tile-bg:linear-gradient(135deg,rgba(56,189,248,0.28),rgba(14,165,233,0.12))">
+        <span class="app-num">02</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="3"/>
+            <line x1="8" y1="6" x2="16" y2="6"/>
+            <line x1="8" y1="11" x2="8.01" y2="11"/>
+            <line x1="12" y1="11" x2="12.01" y2="11"/>
+            <line x1="16" y1="11" x2="16.01" y2="11"/>
+            <line x1="8" y1="15" x2="8.01" y2="15"/>
+            <line x1="12" y1="15" x2="12.01" y2="15"/>
+            <line x1="16" y1="15" x2="16" y2="18"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Calculator">कैलकुलेटर</span>
+      </button>
+
+      <!-- 3. File / Short Video Locker -->
+      <button class="app-tile" data-tool="locker" style="--tile-c:#a855f7; --tile-glow:rgba(168,85,247,0.48); --tile-bg:linear-gradient(135deg,rgba(168,85,247,0.3),rgba(126,34,206,0.12))">
+        <span class="app-num">03</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d8b4fe" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="3"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            <circle cx="12" cy="16" r="1.5"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="File Locker">फाइल लॉकर</span>
+      </button>
+
+      <!-- 4. QR Tool -->
+      <button class="app-tile" data-tool="qr" style="--tile-c:#2dd4bf; --tile-glow:rgba(45,212,191,0.45); --tile-bg:linear-gradient(135deg,rgba(45,212,191,0.28),rgba(20,184,166,0.12))">
+        <span class="app-num">04</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM20 14v3h-1M14 20h7"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="QR Tool">QR टूल</span>
+      </button>
+
+      <!-- 5. Secure Vault -->
+      <button class="app-tile" data-tool="vault" style="--tile-c:#f59e0b; --tile-glow:rgba(245,158,11,0.45); --tile-bg:linear-gradient(135deg,rgba(245,158,11,0.28),rgba(217,119,6,0.12))">
+        <span class="app-num">05</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Secure Vault">सिक्योर वॉल्ट</span>
+      </button>
+
+      <!-- 6. Notes -->
+      <button class="app-tile" data-tool="notes" style="--tile-c:#60a5fa; --tile-glow:rgba(96,165,250,0.45); --tile-bg:linear-gradient(135deg,rgba(96,165,250,0.28),rgba(37,99,235,0.12))">
+        <span class="app-num">06</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Notes">नोट्स</span>
+      </button>
+
+      <!-- 7. Expenses -->
+      <button class="app-tile" data-tool="expense" style="--tile-c:#4ade80; --tile-glow:rgba(74,222,128,0.45); --tile-bg:linear-gradient(135deg,rgba(74,222,128,0.28),rgba(22,163,74,0.12))">
+        <span class="app-num">07</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+            <circle cx="17" cy="14.5" r="1.5"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Expenses">खर्च ट्रैकर</span>
+      </button>
+
+      <!-- 8. Image Tool -->
+      <button class="app-tile" data-tool="image" style="--tile-c:#f472b6; --tile-glow:rgba(244,114,182,0.45); --tile-bg:linear-gradient(135deg,rgba(244,114,182,0.28),rgba(219,39,119,0.12))">
+        <span class="app-num">08</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f9a8d4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Image Tool">इमेज टूल</span>
+      </button>
+
+      <!-- 9. Text & OCR -->
+      <button class="app-tile" data-tool="text" style="--tile-c:#818cf8; --tile-glow:rgba(129,140,248,0.45); --tile-bg:linear-gradient(135deg,rgba(129,140,248,0.28),rgba(79,70,229,0.12))">
+        <span class="app-num">09</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c7d2fe" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" y1="20" x2="15" y2="20"/>
+            <line x1="12" y1="4" x2="12" y2="20"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Text & OCR">टेक्स्ट व OCR</span>
+      </button>
+
+      <!-- 10. Weather -->
+      <button class="app-tile" data-tool="weather" style="--tile-c:#facc15; --tile-glow:rgba(250,204,21,0.42); --tile-bg:linear-gradient(135deg,rgba(250,204,21,0.26),rgba(56,189,248,0.14))">
+        <span class="app-num">10</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a5 5 0 1 1 1.7-9.7A4.5 4.5 0 0 1 19 11a4 4 0 0 1-1.5 8z"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Weather">मौसम</span>
+      </button>
+
+      <!-- 11. Age & EMI -->
+      <button class="app-tile" data-tool="finance" style="--tile-c:#fb923c; --tile-glow:rgba(251,146,60,0.45); --tile-bg:linear-gradient(135deg,rgba(251,146,60,0.28),rgba(234,88,12,0.12))">
+        <span class="app-num">11</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fdba74" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <path d="M8 15h3m2 0h3"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Age & EMI">उम्र और EMI</span>
+      </button>
+
+      <!-- 12. Units -->
+      <button class="app-tile" data-tool="unit" style="--tile-c:#22d3ee; --tile-glow:rgba(34,211,238,0.45); --tile-bg:linear-gradient(135deg,rgba(34,211,238,0.28),rgba(6,182,212,0.12))">
+        <span class="app-num">12</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 6H3v12h18V6z"/>
+            <path d="M7 6v4M11 6v6M15 6v4M19 6v3"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Units">यूनिट</span>
+      </button>
+
+      <!-- 13. Clipboard -->
+      <button class="app-tile" data-tool="clipboard" style="--tile-c:#c084fc; --tile-glow:rgba(192,132,252,0.45); --tile-bg:linear-gradient(135deg,rgba(192,132,252,0.28),rgba(147,51,234,0.12))">
+        <span class="app-num">13</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e9d5ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <rect x="8" y="2" width="8" height="4" rx="1"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Clipboard">क्लिपबोर्ड</span>
+      </button>
+
+      <!-- 14. Voice -->
+      <button class="app-tile" data-tool="voice" style="--tile-c:#f87171; --tile-glow:rgba(248,113,113,0.45); --tile-bg:linear-gradient(135deg,rgba(248,113,113,0.28),rgba(220,38,38,0.12))">
+        <span class="app-num">14</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Voice">वॉइस रिकॉर्डर</span>
+      </button>
+
+      <!-- 15. Time -->
+      <button class="app-tile" data-tool="time" style="--tile-c:#38bdf8; --tile-glow:rgba(56,189,248,0.45); --tile-bg:linear-gradient(135deg,rgba(56,189,248,0.28),rgba(59,130,246,0.12))">
+        <span class="app-num">15</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"/>
+            <polyline points="12 9 12 13 15 15"/>
+            <line x1="9" y1="2" x2="15" y2="2"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Time Tools">टाइम टूल्स</span>
+      </button>
+
+      <!-- 16. Passwords -->
+      <button class="app-tile" data-tool="password" style="--tile-c:#a3e635; --tile-glow:rgba(163,230,53,0.42); --tile-bg:linear-gradient(135deg,rgba(163,230,53,0.26),rgba(101,163,13,0.12))">
+        <span class="app-num">16</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#bef264" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Passwords">पासवर्ड</span>
+      </button>
+
+      <!-- 17. Currency -->
+      <button class="app-tile" data-tool="currency" style="--tile-c:#34d399; --tile-glow:rgba(52,211,153,0.45); --tile-bg:linear-gradient(135deg,rgba(52,211,153,0.28),rgba(5,150,105,0.12))">
+        <span class="app-num">17</span>
+        <div class="app-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5"/>
+            <line x1="12" y1="5" x2="12" y2="19"/>
+          </svg>
+        </div>
+        <span class="app-label" data-en="Currency">करेंसी</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ================= 1. PDF STUDIO ================= -->
+  <section class="tool" id="sec-pdf">
+    <h2 data-en="PDF Studio">PDF स्टूडियो</h2>
+    <div class="pdf-tabs">
+      <button class="pdf-tab active" data-ptab="edit" data-en="Edit Text">टेक्स्ट एडिट</button>
+      <button class="pdf-tab" data-ptab="img2pdf" data-en="Photo → PDF">फोटो → PDF</button>
+      <button class="pdf-tab" data-ptab="pdf2img" data-en="PDF → Photo">PDF → फोटो</button>
+    </div>
+
+    <div class="pdf-panel show" id="ptab-edit">
+      <p class="hint" data-en="Tap any existing text on the PDF to edit it, or tap empty space to add new text.">PDF के किसी भी लिखे हुए टेक्स्ट पर टैप करके उसे बदलें, या खाली जगह पर टैप करके नया टेक्स्ट जोड़ें।</p>
+      <div class="card">
+        <div class="row">
+          <input type="file" id="pdfFile" accept="application/pdf">
+          <button id="pdfPrint" class="ghost" style="display:none" data-en="Save / Print PDF">PDF सेव / प्रिंट करें</button>
+        </div>
+        <div id="pdfPages"></div>
+      </div>
+    </div>
+
+    <div class="pdf-panel" id="ptab-img2pdf">
+      <p class="hint" data-en="Select one or more photos to convert them into a single PDF file.">एक या ज़्यादा फोटो चुनें और उन्हें एक PDF फाइल में बदलें।</p>
+      <div class="card">
+        <div class="row">
+          <input type="file" id="img2pdfFiles" accept="image/*" multiple>
+        </div>
+        <div class="row">
+          <button id="img2pdfBtn" data-en="Convert to PDF">PDF बनाएं और डाउनलोड करें</button>
+        </div>
+        <p class="hint" id="img2pdfStatus"></p>
+      </div>
+    </div>
+
+    <div class="pdf-panel" id="ptab-pdf2img">
+      <p class="hint" data-en="Select a PDF to convert every page into a downloadable PNG photo.">कोई भी PDF चुनें — उसके हर पेज की फोटो (PNG) बन जाएगी।</p>
+      <div class="card">
+        <div class="row">
+          <input type="file" id="pdf2imgFile" accept="application/pdf">
+        </div>
+        <p class="hint" id="pdf2imgStatus"></p>
+        <div id="pdf2imgOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. CALCULATOR & BMI ================= -->
+  <section class="tool" id="sec-calc">
+    <h2 data-en="Calculator">कैलकुलेटर</h2>
+    <div class="card">
+      <div class="calc-display" id="calcDisplay">0</div>
+      <div class="calc-keys" id="calcKeys">
+        <button data-k="C" class="k-fn">C</button>
+        <button data-k="(" class="k-fn">(</button>
+        <button data-k=")" class="k-fn">)</button>
+        <button data-k="⌫" class="k-fn">⌫</button>
+        <button data-k="7">7</button>
+        <button data-k="8">8</button>
+        <button data-k="9">9</button>
+        <button data-k="÷" class="k-op">÷</button>
+        <button data-k="4">4</button>
+        <button data-k="5">5</button>
+        <button data-k="6">6</button>
+        <button data-k="×" class="k-op">×</button>
+        <button data-k="1">1</button>
+        <button data-k="2">2</button>
+        <button data-k="3">3</button>
+        <button data-k="−" class="k-op">−</button>
+        <button data-k="0">0</button>
+        <button data-k=".">.</button>
+        <button data-k="%" class="k-op">%</button>
+        <button data-k="+" class="k-op">+</button>
+        <button data-k="=" class="k-eq">=</button>
+      </div>
+    </div>
+    <h3 data-en="BMI">BMI</h3>
+    <div class="card">
+      <div class="row">
+        <div>
+          <label data-en="Height (cm)">लंबाई (cm)</label>
+          <input type="number" id="bmiH" value="170" style="width:110px">
+        </div>
+        <div>
+          <label data-en="Weight (kg)">वज़न (kg)</label>
+          <input type="number" id="bmiW" value="65" style="width:110px">
+        </div>
+        <button id="bmiBtn" style="margin-top:20px" data-en="Calculate">निकालें</button>
+      </div>
+      <div class="out" id="bmiOut">—</div>
+    </div>
+  </section>
+
+  <!-- ================= 3. FILE / SHORT VIDEO LOCKER ================= -->
+  <section class="tool" id="sec-locker">
+    <h2 data-en="File & Short Video Locker">फाइल / शॉर्ट वीडियो लॉकर</h2>
+    <p class="hint" data-en="Lock photos, files, or short videos (up to 60s / 50 MB) with AES-256 password encryption.">फोटो, फाइल या शॉर्ट वीडियो (60 सेकंड / 50 MB तक) पर असली पासवर्ड (AES-256) लगाएं। बिना पासवर्ड के नहीं खुलेगा।</p>
+    <div class="card">
+      <div class="row">
+        <input type="file" id="lockFile">
+      </div>
+      <div class="row">
+        <input type="password" id="lockPass" class="grow" placeholder="पासवर्ड डालें" data-en-ph="Enter password">
+      </div>
+      <div class="row">
+        <button id="btnLock" data-en="Lock File">फाइल लॉक करें</button>
+        <button id="btnUnlock" class="ghost" data-en="Unlock File">अनलॉक करें</button>
+      </div>
+      <p class="hint" id="lockStatus"></p>
+    </div>
+  </section>
+
+  <!-- ================= 4. QR TOOL ================= -->
+  <section class="tool" id="sec-qr">
+    <h2 data-en="QR Tool">QR टूल</h2>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="QR Scanner">QR स्कैनर</h3>
+      <div class="out" id="qrOut">—</div>
+      <div class="row" style="margin-top:10px">
+        <button id="qrStart" data-en="Start Scan">स्कैन शुरू करें</button>
+        <button id="qrStop" class="ghost" disabled data-en="Stop">रोकें</button>
+      </div>
+      <video id="qrVideo" playsinline muted></video>
+      <p class="hint" data-en="Supports QR codes only (not barcodes). The camera will ask for permission.">सिर्फ QR कोड सपोर्ट करता है (बारकोड नहीं)। कैमरा परमिशन मांगेगा।</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="QR Code Generator">QR कोड बनाएं</h3>
+      <div class="row">
+        <input type="text" id="qrGenText" class="grow" placeholder="लिंक, टेक्स्ट या नंबर लिखें..." data-en-ph="Enter link, text, or number...">
+        <button id="qrGenBtn" data-en="Generate">बनाएं</button>
+        <a id="qrGenDl" download="ajubag-qr.png" style="display:none">
+          <button class="ghost" data-en="Download">डाउनलोड</button>
+        </a>
+      </div>
+      <div id="qrGenBox"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. SECURE VAULT ================= -->
+  <section class="tool" id="sec-vault">
+    <h2 data-en="Secure Vault">सिक्योर वॉल्ट</h2>
+    <div class="card" id="vaultLock">
+      <div class="row">
+        <input type="password" id="vaultPin" inputmode="numeric" maxlength="4" placeholder="PIN डालें" data-en-ph="Enter PIN" style="width:130px">
+        <button id="vaultGo" data-en="Unlock">खोलें</button>
+      </div>
+      <p class="hint" data-en="First time? This will set a new 4-digit PIN for you.">पहली बार? यह आपका नया 4-अंकों का PIN सेट कर देगा।</p>
+      <p class="hint" data-en="This is basic protection, not full encryption — do not use for highly confidential things (like bank OTPs).">यह बेसिक प्रोटेक्शन है, पूरी एन्क्रिप्शन नहीं — बहुत गोपनीय चीज़ों (जैसे बैंक OTP) के लिए इस्तेमाल न करें।</p>
+    </div>
+    <div class="card" id="vaultOpen" hidden>
+      <div class="row">
+        <input type="text" id="vaultTitle" placeholder="शीर्षक" data-en-ph="Title">
+        <input type="text" id="vaultValue" class="grow" placeholder="मान" data-en-ph="Value">
+        <button id="vaultAdd" data-en="Add">जोड़ें</button>
+      </div>
+      <div class="list" id="vaultList"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="vaultLockBtn" class="ghost" data-en="Lock">लॉक करें</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. NOTES ================= -->
+  <section class="tool" id="sec-notes">
+    <h2 data-en="Notes">नोट्स</h2>
+    <div class="card">
+      <div class="row">
+        <input type="text" id="noteInput" class="grow" data-en-ph="New task / note" placeholder="नया टास्क / नोट">
+      </div>
+      <div class="row">
+        <button id="addTask" data-en="Add Task">टास्क जोड़ें</button>
+        <button id="addFree" class="ghost" data-en="Free Note">फ्री नोट</button>
+      </div>
+      <h3 style="margin-top:18px" data-en="Tasks">टास्क</h3>
+      <div class="list" id="taskList"></div>
+      <h3 data-en="Free Notes">फ्री नोट्स</h3>
+      <div class="list" id="freeList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 7. EXPENSES ================= -->
+  <section class="tool" id="sec-expense">
+    <h2 data-en="Expense Tracker">खर्च ट्रैकर</h2>
+    <div class="card">
+      <div class="row">
+        <input type="number" id="expAmt" placeholder="राशि" data-en-ph="Amount" style="width:120px">
+        <input type="text" id="expNote" class="grow" placeholder="विवरण" data-en-ph="Description">
+        <button id="expAdd" data-en="Add">जोड़ें</button>
+      </div>
+      <div class="out" id="expTotal">₹0</div>
+      <div class="list" id="expList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 8. IMAGE TOOL ================= -->
+  <section class="tool" id="sec-image">
+    <h2 data-en="Photo Crop / Resize">फोटो क्रॉप/रीसाइज़</h2>
+    <div class="card">
+      <div class="row">
+        <div>
+          <label data-en="Width (px)">चौड़ाई (px)</label>
+          <input type="number" id="imgW" style="width:110px">
+        </div>
+        <div>
+          <label data-en="Height (px)">ऊंचाई (px)</label>
+          <input type="number" id="imgH" style="width:110px">
+        </div>
+      </div>
+      <div class="row">
+        <input type="file" id="imgBase" accept="image/*">
+      </div>
+      <div class="row">
+        <input type="file" id="imgSecond" accept="image/*">
+        <span class="hint" style="margin:0" data-en="Add second photo (place on top)">दूसरी फोटो जोड़ें (ऊपर रखें)</span>
+      </div>
+      <div class="row">
+        <button id="imgApply" data-en="Resize / Crop">रीसाइज़/क्रॉप करें</button>
+        <button id="imgStack" class="ghost" data-en="Stack Second on Top">दूसरी फोटो ऊपर जोड़ें</button>
+        <a id="imgDownload" download="ajubag.png" style="display:none">
+          <button class="ghost" data-en="Download">डाउनलोड</button>
+        </a>
+      </div>
+      <canvas id="imgCanvas"></canvas>
+    </div>
+  </section>
+
+  <!-- ================= 9. TEXT & OCR ================= -->
+  <section class="tool" id="sec-text">
+    <h2 data-en="Text Tool & OCR">टेक्स्ट टूल व OCR</h2>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="Text Pad">टेक्स्ट पैड</h3>
+      <textarea id="txtPad" placeholder="यहाँ लिखें..." data-en-ph="Write here..."></textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="tUpper" class="ghost" data-en="UPPERCASE">बड़े अक्षर</button>
+        <button id="tLower" class="ghost" data-en="lowercase">छोटे अक्षर</button>
+        <button id="tTrim" class="ghost" data-en="Trim spaces">स्पेस हटाएं</button>
+        <button id="tCopy" class="ghost" data-en="Copy">कॉपी</button>
+        <button id="tClear" class="ghost" data-en="Clear">साफ करें</button>
+      </div>
+      <p class="hint" id="txtCount" style="margin-top:8px">0</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="Extract Text from Image">इमेज से टेक्स्ट निकालें</h3>
+      <div class="row">
+        <input type="file" id="ocrFile" accept="image/*">
+        <button id="ocrGo" data-en="Extract">निकालें</button>
+      </div>
+      <p class="hint" id="ocrStatus"></p>
+      <textarea id="ocrOut" placeholder="निकाला गया टेक्स्ट यहाँ आएगा..." data-en-ph="Extracted text will appear here..."></textarea>
+    </div>
+  </section>
+
+  <!-- ================= 10. WEATHER ================= -->
+  <section class="tool" id="sec-weather">
+    <h2 data-en="Weather">मौसम</h2>
+    <div class="card">
+      <p class="hint" data-en="This fetches live data from the internet, so a connection is needed and it may take a moment.">यह इंटरनेट से लाइव जानकारी लाता है, इसलिए कनेक्शन चाहिए और थोड़ा समय लग सकता है।</p>
+      <div class="row">
+        <input type="text" id="wCity" class="grow" placeholder="शहर" data-en-ph="City">
+        <button id="wSearch" data-en="Search">खोजें</button>
+        <button id="wGeo" class="ghost" data-en="My Location">मेरी लोकेशन</button>
+      </div>
+      <div id="wOut"></div>
+    </div>
+  </section>
+
+  <!-- ================= 11. AGE & EMI ================= -->
+  <section class="tool" id="sec-finance">
+    <h2 data-en="Age & EMI Calculator">उम्र और EMI कैलकुलेटर</h2>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="Age Calculator">उम्र कैलकुलेटर</h3>
+      <div class="row">
+        <div>
+          <label data-en="Date of Birth">जन्म तिथि</label>
+          <input type="date" id="ageDob">
+        </div>
+        <button id="ageBtn" style="margin-top:20px" data-en="Calculate Age">उम्र निकालें</button>
+      </div>
+      <div class="out" id="ageOut">—</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="Loan EMI Calculator">लोन EMI कैलकुलेटर</h3>
+      <div class="row">
+        <div class="grow">
+          <label data-en="Loan Amount (₹)">लोन राशि (₹)</label>
+          <input type="number" id="emiP" value="100000" style="width:100%">
+        </div>
+        <div class="grow">
+          <label data-en="Interest Rate (% / yr)">ब्याज दर (% सालाना)</label>
+          <input type="number" id="emiR" value="10" step="0.1" style="width:100%">
+        </div>
+        <div class="grow">
+          <label data-en="Tenure (Months)">समय (महीने)</label>
+          <input type="number" id="emiN" value="12" style="width:100%">
+        </div>
+      </div>
+      <button id="emiBtn" data-en="Calculate EMI">EMI निकालें</button>
+      <div class="out" id="emiOut">—</div>
+    </div>
+  </section>
+
+  <!-- ================= 12. UNIT CONVERTER ================= -->
+  <section class="tool" id="sec-unit">
+    <h2 data-en="Unit Converter">यूनिट कन्वर्टर</h2>
+    <div class="card">
+      <label data-en="Category">श्रेणी</label>
+      <select id="unitCat"></select>
+      <div class="row" style="margin-top:12px">
+        <div class="grow">
+          <label data-en="Value">मान</label>
+          <input type="number" id="unitVal" value="1" style="width:100%">
+        </div>
+        <div class="grow">
+          <label data-en="From">से</label>
+          <select id="unitFrom" style="width:100%"></select>
+        </div>
+        <div class="grow">
+          <label data-en="To">को</label>
+          <select id="unitTo" style="width:100%"></select>
+        </div>
+      </div>
+      <div class="out" id="unitOut">—</div>
+    </div>
+  </section>
+
+  <!-- ================= 13. CLIPBOARD ================= -->
+  <section class="tool" id="sec-clipboard">
+    <h2 data-en="Smart Clipboard">स्मार्ट क्लिपबोर्ड</h2>
+    <div class="card">
+      <p class="hint" data-en="Every time you press the button, whatever is copied will be saved here (the browser will ask for permission).">हर बार बटन दबाने पर जो भी कॉपी किया हुआ है वो यहाँ सेव हो जाएगा (ब्राउज़र परमिशन मांगेगा)।</p>
+      <div class="row">
+        <button id="clipRead" data-en="Read Clipboard">क्लिपबोर्ड पढ़ें</button>
+      </div>
+      <div class="row">
+        <input type="text" id="clipManual" class="grow" placeholder="या यहाँ मैन्युअली पेस्ट करें" data-en-ph="Or paste manually here">
+        <button id="clipManualAdd" class="ghost" data-en="Add">जोड़ें</button>
+      </div>
+      <div class="list" id="clipList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 14. VOICE RECORDER ================= -->
+  <section class="tool" id="sec-voice">
+    <h2 data-en="Voice Recorder">वॉइस रिकॉर्डर</h2>
+    <div class="card">
+      <div class="row">
+        <button id="recStart" data-en="Start Recording">रिकॉर्ड शुरू</button>
+        <button id="recStop" class="ghost" disabled data-en="Stop">रोकें</button>
+      </div>
+      <div class="list" id="recList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 15. TIME TOOLS ================= -->
+  <section class="tool" id="sec-time">
+    <h2 data-en="Time Tools">टाइम टूल्स</h2>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="World Clock">वर्ल्ड क्लॉक</h3>
+      <div id="clockList"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0" data-en="Stopwatch">स्टॉपवॉच</h3>
+      <div class="stopwatch" id="swDisplay">00:00.00</div>
+      <div class="row" style="justify-content:center">
+        <button id="swStart" data-en="Start">शुरू</button>
+        <button id="swReset" class="ghost" data-en="Reset">रीसेट</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 16. PASSWORD GENERATOR ================= -->
+  <section class="tool" id="sec-password">
+    <h2 data-en="Password Generator">पासवर्ड जनरेटर</h2>
+    <div class="card">
+      <label><span data-en="Length">लंबाई</span>: <span id="pwLenVal">14</span></label>
+      <input type="range" id="pwLen" min="4" max="64" value="14" style="width:100%">
+      <div class="row" style="margin-top:10px">
+        <label style="display:flex; align-items:center; gap:6px; margin:0">
+          <input type="checkbox" id="pwNum" checked> <span data-en="Include numbers">नंबर शामिल करें</span>
+        </label>
+        <label style="display:flex; align-items:center; gap:6px; margin:0">
+          <input type="checkbox" id="pwSym" checked> <span data-en="Include symbols">सिंबल शामिल करें</span>
+        </label>
+        <label style="display:flex; align-items:center; gap:6px; margin:0">
+          <input type="checkbox" id="pwUp" checked> <span data-en="Uppercase (A-Z)">बड़े अक्षर (A-Z)</span>
+        </label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="pwGen" data-en="Generate">बनाएं</button>
+        <button id="pwCopy" class="ghost" data-en="Copy">कॉपी</button>
+      </div>
+      <div class="out" id="pwOut" style="font-family:monospace">—</div>
+    </div>
+  </section>
+
+  <!-- ================= 17. CURRENCY CONVERTER ================= -->
+  <section class="tool" id="sec-currency">
+    <h2 data-en="Currency Converter">करेंसी कन्वर्टर</h2>
+    <div class="card">
+      <div class="row">
+        <div class="grow">
+          <label data-en="Amount">राशि</label>
+          <input type="number" id="curAmt" value="1" style="width:100%">
+        </div>
+        <div class="grow">
+          <label data-en="From">से</label>
+          <select id="curFrom" style="width:100%"></select>
+        </div>
+        <div class="grow">
+          <label data-en="To">को</label>
+          <select id="curTo" style="width:100%"></select>
+        </div>
+      </div>
+      <div class="out" id="curOut">—</div>
+      <p class="hint" data-en="These are approximate static rates — not live internet rates.">ये अनुमानित (स्टैटिक) रेट्स हैं — लाइव इंटरनेट रेट नहीं हैं।</p>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="tool" id="sec-settings">
+    <h2 data-en="Settings">सेटिंग्स</h2>
+    <div class="card">
+      <div class="row">
+        <div class="grow">
+          <label data-en="Language">भाषा / Language</label>
+          <select id="langSel" style="width:100%">
+            <option value="hi">हिंदी</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="grow">
+          <label data-en="Theme">थीम</label>
+          <select id="themeSel" style="width:100%">
+            <option value="dark">Futuristic Dark</option>
+            <option value="light">Frosted Light</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js"></script>
+<script>
+/* ================= HELPERS ================= */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('ajubag.' + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('ajubag.' + k, JSON.stringify(v)); }catch(e){} }
+};
+
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2200);
+}
+
+/* ================= i18n ================= */
+let LANG = store.get('lang', 'hi');
+
+const MSG = {
+  hi: {
+    empty: 'अभी कुछ नहीं है',
+    copy: 'कॉपी',
+    pdfLib: 'PDF लाइब्रेरी लोड नहीं हुई — इंटरनेट कनेक्शन जांचें।',
+    qrLib: 'QR लाइब्रेरी लोड नहीं हुई — इंटरनेट कनेक्शन जांचें।',
+    pinSet: 'PIN सेट हो गया',
+    pinWrong: 'गलत PIN',
+    pin4: '4 अंकों का PIN डालें',
+    camFail: 'कैमरा एक्सेस नहीं मिला',
+    micFail: 'माइक्रोफोन एक्सेस नहीं मिला',
+    clipFail: 'क्लिपबोर्ड रीड नहीं हो सका',
+    noSecond: 'दूसरी फोटो चुनें',
+    noImage: 'पहले फोटो चुनें',
+    cityFail: 'शहर नहीं मिला',
+    netFail: 'नेटवर्क समस्या — फिर कोशिश करें',
+    copied: 'कॉपी हो गया',
+    rec: 'रिकॉर्डिंग',
+    ocrWait: 'पढ़ रहे हैं... (कुछ सेकंड लग सकते हैं)',
+    ocrFail: 'OCR फेल हुआ — इंटरनेट कनेक्शन जांचें',
+    words: 'शब्द',
+    chars: 'अक्षर',
+    start: 'शुरू', stop: 'रोकें', download: 'डाउनलोड'
+  },
+  en: {
+    empty: 'Nothing here yet',
+    copy: 'Copy',
+    pdfLib: 'PDF library failed to load — check your internet connection.',
+    qrLib: 'QR library failed to load — check your internet connection.',
+    pinSet: 'PIN set',
+    pinWrong: 'Wrong PIN',
+    pin4: 'Enter a 4-digit PIN',
+    camFail: 'Camera access denied',
+    micFail: 'Microphone access denied',
+    clipFail: 'Could not read clipboard',
+    noSecond: 'Choose a second photo',
+    noImage: 'Choose a photo first',
+    cityFail: 'City not found',
+    netFail: 'Network problem — try again',
+    copied: 'Copied',
+    rec: 'Recording',
+    ocrWait: 'Reading... (may take a few seconds)',
+    ocrFail: 'OCR failed — check your internet connection',
+    words: 'words',
+    chars: 'chars',
+    start: 'Start', stop: 'Stop', download: 'Download'
+  }
+};
+function m(k){ return (MSG[LANG] && MSG[LANG][k]) || k; }
+
+function applyLang(lang){
+  LANG = lang;
+  store.set('lang', lang);
+  document.documentElement.lang = lang;
+
+  $$('[data-en]').forEach(el => {
+    if (el.dataset.hi === undefined) el.dataset.hi = el.textContent;
+    el.textContent = lang === 'en' ? el.dataset.en : el.dataset.hi;
+  });
+  $$('[data-en-ph]').forEach(el => {
+    if (el.dataset.hiPh === undefined) el.dataset.hiPh = el.placeholder;
+    el.placeholder = lang === 'en' ? el.dataset.enPh : el.dataset.hiPh;
+  });
+
+  const ls = $('#langSel'); if (ls) ls.value = lang;
+  renderUnitCats();
+  renderClocks();
+  renderTasks();
+  renderFree();
+  renderClips();
+  renderVault();
+  updateTextCount();
+  if ($('#swStart')) $('#swStart').textContent = swRunning ? m('stop') : m('start');
+}
+
+/* ================= THEME ================= */
+function applyTheme(t){
+  document.body.classList.toggle('light', t === 'light');
+  store.set('theme', t);
+  const ts = $('#themeSel'); if (ts) ts.value = t;
+}
+
+/* ================= NAVIGATION (STEP-BY-STEP BACK + DIRECT HOME) ================= */
+let navHistory = ['home'];
+
+function renderView(viewId){
+  if (qrRunning && viewId !== 'qr') qrStopFn();
+
+  if (viewId === 'home') {
+    $$('.tool').forEach(s => s.classList.remove('show'));
+    $('#homeView').style.display = 'block';
+    $('#homeBtn').classList.remove('show');
+  } else {
+    $('#homeView').style.display = 'none';
+    $$('.tool').forEach(s => s.classList.remove('show'));
+    const sec = $('#sec-' + viewId);
+    if (sec) sec.classList.add('show');
+    $('#homeBtn').classList.add('show');
+  }
+
+  $('#stepBackBtn').classList.toggle('show', navHistory.length > 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navigateTo(viewId){
+  const current = navHistory[navHistory.length - 1];
+  if (current === viewId) return;
+  navHistory.push(viewId);
+  renderView(viewId);
+}
+
+function goStepBack(){
+  if (navHistory.length <= 1) return;
+  navHistory.pop();
+  const prev = navHistory[navHistory.length - 1];
+  renderView(prev);
+}
+
+function goHomeDirect(){
+  navHistory = ['home'];
+  renderView('home');
+}
+
+$$('.app-tile').forEach(tile => {
+  tile.addEventListener('click', () => navigateTo(tile.dataset.tool));
+});
+$('#stepBackBtn').addEventListener('click', goStepBack);
+$('#homeBtn').addEventListener('click', goHomeDirect);
+$('#brandHome').addEventListener('click', goHomeDirect);
+$('#settingsBtn').addEventListener('click', () => navigateTo('settings'));
+
+/* ================= 1. PDF STUDIO ================= */
+$$('.pdf-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.pdf-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    $$('.pdf-panel').forEach(p => p.classList.remove('show'));
+    $('#ptab-' + btn.dataset.ptab).classList.add('show');
+  });
+});
+
+const pdfPages = $('#pdfPages');
+const pdfPrint = $('#pdfPrint');
+pdfPrint.addEventListener('click', () => window.print());
+
+$('#pdfFile').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!window.pdfjsLib) { toast(m('pdfLib')); return; }
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  pdfPages.innerHTML = '';
+  pdfPrint.style.display = 'none';
+  try {
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const viewport = page.getViewport({ scale: 1.5 });
+
+      const wrap = document.createElement('div');
+      wrap.className = 'pdf-page';
+
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      wrap.appendChild(canvas);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'pdf-overlay';
+      wrap.appendChild(overlay);
+
+      pdfPages.appendChild(wrap);
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+      const textContent = await page.getTextContent();
+      textContent.items.forEach(item => {
+        if (!item.str || !item.str.trim()) return;
+        const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
+        const fontSize = Math.hypot(tx[0], tx[1]);
+        const leftPct = (tx[4] / viewport.width) * 100;
+        const topPct  = ((tx[5] - fontSize) / viewport.height) * 100;
+
+        const span = document.createElement('span');
+        span.className = 'pdf-edit-span';
+        span.contentEditable = 'true';
+        span.textContent = item.str;
+        span.dataset.orig = item.str;
+        span.style.left = leftPct + '%';
+        span.style.top  = topPct + '%';
+        span.style.fontSize = Math.max(10, fontSize * 0.85) + 'px';
+
+        span.addEventListener('click', ev => ev.stopPropagation());
+        span.addEventListener('input', () => {
+          span.classList.toggle('edited', span.textContent !== span.dataset.orig);
+        });
+        overlay.appendChild(span);
+      });
+
+      overlay.addEventListener('click', ev => {
+        if (ev.target !== overlay) return;
+        const rect = overlay.getBoundingClientRect();
+        addTextBox(overlay, ev.clientX - rect.left, ev.clientY - rect.top);
+      });
+    }
+    pdfPrint.style.display = 'inline-block';
+  } catch (err) {
+    console.error(err);
+    toast(m('pdfLib'));
+  }
+});
+
+function addTextBox(overlay, x, y){
+  const box = document.createElement('div');
+  box.className = 'pdf-box';
+  box.style.left = x + 'px';
+  box.style.top  = y + 'px';
+
+  const handle = document.createElement('span');
+  handle.className = 'pdf-handle';
+  handle.textContent = '⠿';
+
+  const del = document.createElement('button');
+  del.className = 'pdf-del';
+  del.textContent = '×';
+  del.addEventListener('click', e => { e.stopPropagation(); box.remove(); });
+
+  const text = document.createElement('div');
+  text.className = 'pdf-text';
+  text.contentEditable = 'true';
+
+  box.append(handle, del, text);
+  overlay.appendChild(box);
+  text.focus();
+
+  handle.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const startX = e.clientX, startY = e.clientY;
+    const ox = parseFloat(box.style.left) || 0;
+    const oy = parseFloat(box.style.top)  || 0;
+
+    const move = ev => {
+      box.style.left = (ox + ev.clientX - startX) + 'px';
+      box.style.top  = (oy + ev.clientY - startY) + 'px';
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  });
+}
+
+$('#img2pdfBtn').addEventListener('click', async () => {
+  const files = [...$('#img2pdfFiles').files];
+  if (!files.length) { toast(m('noImage')); return; }
+  if (!window.jspdf || !window.jspdf.jsPDF) { toast(m('pdfLib')); return; }
+
+  $('#img2pdfStatus').textContent = LANG === 'hi' ? 'PDF बन रही है...' : 'Creating PDF...';
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const pw = doc.internal.pageSize.getWidth();
+    const ph = doc.internal.pageSize.getHeight();
+
+    for (let i = 0; i < files.length; i++) {
+      const dataUrl = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(files[i]);
+      });
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = rej;
+        im.src = dataUrl;
+      });
+
+      if (i > 0) doc.addPage();
+      const margin = 20;
+      const ratio = Math.min((pw - margin * 2) / img.naturalWidth, (ph - margin * 2) / img.naturalHeight);
+      const w = img.naturalWidth * ratio;
+      const h = img.naturalHeight * ratio;
+      const x = (pw - w) / 2;
+      const y = (ph - h) / 2;
+      const fmt = files[i].type === 'image/png' ? 'PNG' : 'JPEG';
+      doc.addImage(dataUrl, fmt, x, y, w, h);
+    }
+
+    doc.save('ajubag-photos.pdf');
+    $('#img2pdfStatus').textContent = LANG === 'hi' ? 'PDF डाउनलोड हो गई!' : 'PDF downloaded!';
+  } catch (e) {
+    console.error(e);
+    $('#img2pdfStatus').textContent = '';
+    toast(m('pdfLib'));
+  }
+});
+
+$('#pdf2imgFile').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!window.pdfjsLib) { toast(m('pdfLib')); return; }
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  const out = $('#pdf2imgOut');
+  out.innerHTML = '';
+  $('#pdf2imgStatus').textContent = LANG === 'hi' ? 'फोटो में बदल रहे हैं...' : 'Converting to photos...';
+
+  try {
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const viewport = page.getViewport({ scale: 2 });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+      const url = canvas.toDataURL('image/png');
+      const card = document.createElement('div');
+      card.className = 'pdf-img-card';
+
+      const img = document.createElement('img');
+      img.src = url;
+
+      const dl = document.createElement('a');
+      dl.href = url;
+      dl.download = `ajubag-page-${p}.png`;
+      const btn = document.createElement('button');
+      btn.className = 'ghost small';
+      btn.textContent = `${m('download')} (Page ${p})`;
+      dl.appendChild(btn);
+
+      card.append(img, dl);
+      out.appendChild(card);
+    }
+    $('#pdf2imgStatus').textContent = LANG === 'hi' ? `कुल ${pdf.numPages} पेज फोटो में बदल गए!` : `Converted ${pdf.numPages} pages!`;
+  } catch (err) {
+    console.error(err);
+    $('#pdf2imgStatus').textContent = '';
+    toast(m('pdfLib'));
+  }
+});
+
+/* ================= 2. CALCULATOR & BMI ================= */
+let calcExpr = '';
+const calcDisplay = $('#calcDisplay');
+
+function evalExpr(src){
+  const S = src.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
+  let i = 0;
+  const peek = () => S[i];
+
+  function parseExpr(){
+    let v = parseTerm();
+    while (peek() === '+' || peek() === '-') {
+      const op = S[i++];
+      const r = parseTerm();
+      v = op === '+' ? v + r : v - r;
+    }
+    return v;
+  }
+  function parseTerm(){
+    let v = parseFactor();
+    while (peek() === '*' || peek() === '/' || peek() === '%') {
+      const op = S[i++];
+      const r = parseFactor();
+      v = op === '*' ? v * r : op === '/' ? v / r : v % r;
+    }
+    return v;
+  }
+  function parseFactor(){
+    if (peek() === '-') { i++; return -parseFactor(); }
+    if (peek() === '+') { i++; return  parseFactor(); }
+    if (peek() === '(') {
+      i++;
+      const v = parseExpr();
+      if (peek() === ')') i++;
+      return v;
+    }
+    const start = i;
+    while (i < S.length && /[0-9.]/.test(S[i])) i++;
+    if (start === i) throw new Error('bad');
+    return parseFloat(S.slice(start, i));
+  }
+
+  const val = parseExpr();
+  if (i < S.length || !isFinite(val)) throw new Error('bad');
+  return val;
+}
+
+$('#calcKeys').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const k = btn.dataset.k;
+
+  if (calcExpr === 'Error' && k !== 'C' && k !== '⌫') calcExpr = '';
+
+  if (k === 'C') calcExpr = '';
+  else if (k === '⌫') calcExpr = calcExpr === 'Error' ? '' : calcExpr.slice(0, -1);
+  else if (k === '=') {
+    if (!calcExpr) return;
+    try {
+      const r = evalExpr(calcExpr);
+      calcExpr = String(parseFloat(r.toPrecision(12)));
+    } catch (err) {
+      calcExpr = 'Error';
+    }
+  } else {
+    calcExpr += k;
+  }
+  calcDisplay.textContent = calcExpr || '0';
+});
+
+$('#bmiBtn').addEventListener('click', () => {
+  const h = parseFloat($('#bmiH').value) / 100;
+  const w = parseFloat($('#bmiW').value);
+  if (!h || !w || h <= 0 || w <= 0) { $('#bmiOut').textContent = '—'; return; }
+  const bmi = w / (h * h);
+  let tag;
+  if (bmi < 18.5) tag = LANG === 'hi' ? 'कम वज़न' : 'Underweight';
+  else if (bmi < 25) tag = LANG === 'hi' ? 'सामान्य' : 'Normal';
+  else if (bmi < 30) tag = LANG === 'hi' ? 'अधिक वज़न' : 'Overweight';
+  else tag = LANG === 'hi' ? 'मोटापा' : 'Obese';
+  $('#bmiOut').textContent = bmi.toFixed(1) + ' — ' + tag;
+});
+
+/* ================= 3. FILE / SHORT VIDEO LOCKER (AES-256) ================= */
+const MAX_SIZE_MB = 50;
+const MAX_VIDEO_SEC = 60;
+
+async function deriveKey(password, salt){
+  const enc = new TextEncoder();
+  const keyMat = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+    keyMat,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function getVideoDuration(file){
+  return new Promise((resolve, reject) => {
+    const v = document.createElement('video');
+    v.preload = 'metadata';
+    v.onloadedmetadata = () => { URL.revokeObjectURL(v.src); resolve(v.duration); };
+    v.onerror = () => reject(new Error('invalid'));
+    v.src = URL.createObjectURL(file);
+  });
+}
+
+$('#btnLock').addEventListener('click', async () => {
+  const file = $('#lockFile').files[0];
+  const pass = $('#lockPass').value;
+  if (!file || !pass) { toast(LANG === 'hi' ? 'फाइल और पासवर्ड दोनों चुनें' : 'Select file and enter password'); return; }
+  if (!crypto.subtle) { toast(LANG === 'hi' ? 'यह फीचर सिर्फ HTTPS (GitHub Pages) पर चलता है' : 'Requires HTTPS'); return; }
+
+  if (file.size > MAX_SIZE_MB * 1024 * 1024) {
+    toast(LANG === 'hi' ? `सिर्फ ${MAX_SIZE_MB} MB से छोटी फाइल ही लॉक होगी` : `Max file size is ${MAX_SIZE_MB} MB`);
+    return;
+  }
+
+  if (file.type.startsWith('video/')) {
+    try {
+      const dur = await getVideoDuration(file);
+      if (dur > MAX_VIDEO_SEC) {
+        toast(LANG === 'hi' ? `सिर्फ ${MAX_VIDEO_SEC} सेकंड तक के शॉर्ट वीडियो ही लॉक होंगे` : `Only short videos up to ${MAX_VIDEO_SEC}s allowed`);
+        return;
+      }
+    } catch (e) {}
+  }
+
+  $('#lockStatus').textContent = LANG === 'hi' ? 'लॉक हो रहा है...' : 'Locking...';
+  try {
+    const fileBuf = new Uint8Array(await file.arrayBuffer());
+    const metaBytes = new TextEncoder().encode(JSON.stringify({ name: file.name, type: file.type }));
+    const payload = new Uint8Array(4 + metaBytes.length + fileBuf.length);
+    new DataView(payload.buffer).setUint32(0, metaBytes.length);
+    payload.set(metaBytes, 4);
+    payload.set(fileBuf, 4 + metaBytes.length);
+
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveKey(pass, salt);
+    const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, payload));
+
+    const out = new Uint8Array(16 + 12 + cipher.length);
+    out.set(salt, 0);
+    out.set(iv, 16);
+    out.set(cipher, 28);
+
+    downloadBlob(new Blob([out], { type: 'application/octet-stream' }), file.name + '.ajubalock');
+    $('#lockStatus').textContent = LANG === 'hi' ? 'फाइल लॉक होकर डाउनलोड हो गई!' : 'File locked and downloaded!';
+    $('#lockPass').value = '';
+  } catch (e) {
+    $('#lockStatus').textContent = '';
+    toast(LANG === 'hi' ? 'लॉक करने में समस्या आई' : 'Locking failed');
+  }
+});
+
+$('#btnUnlock').addEventListener('click', async () => {
+  const file = $('#lockFile').files[0];
+  const pass = $('#lockPass').value;
+  if (!file || !pass) { toast(LANG === 'hi' ? 'लॉक की हुई फाइल और पासवर्ड डालें' : 'Select locked file and password'); return; }
+  if (!crypto.subtle) { toast(LANG === 'hi' ? 'यह फीचर सिर्फ HTTPS (GitHub Pages) पर चलता है' : 'Requires HTTPS'); return; }
+
+  $('#lockStatus').textContent = LANG === 'hi' ? 'अनलॉक हो रहा है...' : 'Unlocking...';
+  try {
+    const data = new Uint8Array(await file.arrayBuffer());
+    const salt = data.slice(0, 16);
+    const iv = data.slice(16, 28);
+    const cipher = data.slice(28);
+
+    const key = await deriveKey(pass, salt);
+    const plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher));
+
+    const metaLen = new DataView(plain.buffer).getUint32(0);
+    const meta = JSON.parse(new TextDecoder().decode(plain.slice(4, 4 + metaLen)));
+    const origBytes = plain.slice(4 + metaLen);
+
+    downloadBlob(new Blob([origBytes], { type: meta.type || 'application/octet-stream' }), meta.name);
+    $('#lockStatus').textContent = LANG === 'hi' ? 'फाइल अनलॉक होकर डाउनलोड हो गई!' : 'File unlocked and downloaded!';
+    $('#lockPass').value = '';
+  } catch (e) {
+    $('#lockStatus').textContent = '';
+    toast(LANG === 'hi' ? 'गलत पासवर्ड या खराब फाइल' : 'Wrong password or invalid file');
+  }
+});
+
+/* ================= 4. QR TOOL ================= */
+let qrStream = null, qrRunning = false;
+const qrVideo = $('#qrVideo');
+const qrCanvas = document.createElement('canvas');
+const qrCtx = qrCanvas.getContext('2d', { willReadFrequently: true });
+
+async function qrStartFn(){
+  try {
+    qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    qrVideo.srcObject = qrStream;
+    qrVideo.style.display = 'block';
+    await qrVideo.play();
+    qrRunning = true;
+    $('#qrStart').disabled = true;
+    $('#qrStop').disabled = false;
+    qrLoop();
+  } catch (e) {
+    toast(m('camFail'));
+  }
+}
+
+function qrLoop(){
+  if (!qrRunning) return;
+  if (qrVideo.readyState === qrVideo.HAVE_ENOUGH_DATA) {
+    const maxW = 640;
+    const scale = Math.min(1, maxW / qrVideo.videoWidth);
+    qrCanvas.width  = Math.round(qrVideo.videoWidth  * scale);
+    qrCanvas.height = Math.round(qrVideo.videoHeight * scale);
+    qrCtx.drawImage(qrVideo, 0, 0, qrCanvas.width, qrCanvas.height);
+
+    if (window.jsQR) {
+      const img = qrCtx.getImageData(0, 0, qrCanvas.width, qrCanvas.height);
+      const code = jsQR(img.data, img.width, img.height);
+      if (code && code.data) {
+        $('#qrOut').textContent = code.data;
+        qrStopFn();
+        return;
+      }
+    }
+  }
+  requestAnimationFrame(qrLoop);
+}
+
+function qrStopFn(){
+  qrRunning = false;
+  if (qrStream) {
+    qrStream.getTracks().forEach(t => t.stop());
+    qrStream = null;
+  }
+  qrVideo.style.display = 'none';
+  $('#qrStart').disabled = false;
+  $('#qrStop').disabled = true;
+}
+
+$('#qrStart').addEventListener('click', qrStartFn);
+$('#qrStop').addEventListener('click', qrStopFn);
+
+$('#qrGenBtn').addEventListener('click', () => {
+  const txt = $('#qrGenText').value.trim();
+  if (!txt) return;
+  if (!window.QRCode) { toast(m('qrLib')); return; }
+
+  const box = $('#qrGenBox');
+  box.innerHTML = '';
+  box.style.display = 'block';
+  new QRCode(box, { text: txt, width: 200, height: 200 });
+
+  setTimeout(() => {
+    const c = box.querySelector('canvas');
+    const img = box.querySelector('img');
+    const dl = $('#qrGenDl');
+    if (c) { dl.href = c.toDataURL('image/png'); dl.style.display = 'inline'; }
+    else if (img && img.src) { dl.href = img.src; dl.style.display = 'inline'; }
+  }, 100);
+});
+
+/* ================= 5. SECURE VAULT ================= */
+function hashPin(pin){
+  let h = 0;
+  for (const c of pin) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return String(h);
+}
+
+function renderVault(){
+  const list = store.get('vault', []);
+  const el = $('#vaultList');
+  el.innerHTML = '';
+  if (!list.length) { el.innerHTML = '<div class="empty">' + m('empty') + '</div>'; return; }
+
+  list.forEach((v, i) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const txt = document.createElement('span');
+    txt.className = 'txt';
+    txt.textContent = v.title + ' — ' + v.value;
+
+    const del = document.createElement('button');
+    del.className = 'danger small';
+    del.textContent = '×';
+    del.addEventListener('click', () => {
+      const arr = store.get('vault', []);
+      arr.splice(i, 1);
+      store.set('vault', arr);
+      renderVault();
+    });
+
+    row.append(txt, del);
+    el.appendChild(row);
+  });
+}
+
+function unlockVault(){
+  $('#vaultLock').hidden = true;
+  $('#vaultOpen').hidden = false;
+  renderVault();
+}
+
+$('#vaultGo').addEventListener('click', () => {
+  const pin = $('#vaultPin').value.trim();
+  if (!/^\d{4}$/.test(pin)) { toast(m('pin4')); return; }
+
+  const saved = store.get('vaultPin', null);
+  if (saved === null) {
+    store.set('vaultPin', hashPin(pin));
+    toast(m('pinSet'));
+    $('#vaultPin').value = '';
+    unlockVault();
+  } else if (saved === hashPin(pin)) {
+    $('#vaultPin').value = '';
+    unlockVault();
+  } else {
+    toast(m('pinWrong'));
+    $('#vaultPin').value = '';
+  }
+});
+
+$('#vaultAdd').addEventListener('click', () => {
+  const title = $('#vaultTitle').value.trim();
+  const value = $('#vaultValue').value.trim();
+  if (!title || !value) return;
+  const arr = store.get('vault', []);
+  arr.push({ title, value });
+  store.set('vault', arr);
+  $('#vaultTitle').value = '';
+  $('#vaultValue').value = '';
+  renderVault();
+});
+
+$('#vaultLockBtn').addEventListener('click', () => {
+  $('#vaultLock').hidden = false;
+  $('#vaultOpen').hidden = true;
+});
+
+/* ================= 6. NOTES ================= */
+function renderTasks(){
+  const list = store.get('tasks', []);
+  const el = $('#taskList');
+  el.innerHTML = '';
+  if (!list.length) { el.innerHTML = '<div class="empty">' + m('empty') + '</div>'; return; }
+
+  list.forEach((t, i) => {
+    const row = document.createElement('div');
+    row.className = 'item' + (t.done ? ' done' : '');
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!t.done;
+    cb.addEventListener('change', () => {
+      const arr = store.get('tasks', []);
+      arr[i].done = cb.checked;
+      store.set('tasks', arr);
+      renderTasks();
+    });
+
+    const txt = document.createElement('span');
+    txt.className = 'txt';
+    txt.textContent = t.text;
+
+    const del = document.createElement('button');
+    del.className = 'danger small';
+    del.textContent = '×';
+    del.addEventListener('click', () => {
+      const arr = store.get('tasks', []);
+      arr.splice(i, 1);
+      store.set('tasks', arr);
+      renderTasks();
+    });
+
+    row.append(cb, txt, del);
+    el.appendChild(row);
+  });
+}
+
+function renderFree(){
+  const list = store.get('notes', []);
+  const el = $('#freeList');
+  el.innerHTML = '';
+  if (!list.length) { el.innerHTML = '<div class="empty">' + m('empty') + '</div>'; return; }
+
+  list.forEach((n, i) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const txt = document.createElement('span');
+    txt.className = 'txt';
+    txt.textContent = n;
+
+    const del = document.createElement('button');
+    del.className = 'danger small';
+    del.textContent = '×';
+    del.addEventListener('click', () => {
+      const arr = store.get('notes', []);
+      arr.splice(i, 1);
+      store.set('notes', arr);
+      renderFree();
+    });
+
+    row.append(txt, del);
+    el.appendChild(row);
+  });
+}
+
+$('#addTask').addEventListener('click', () => {
+  const v = $('#noteInput').value.trim();
+  if (!v) return;
+  const arr = store.get('tasks', []);
+  arr.push({ text: v, done: false });
+  store.set('tasks', arr);
+  $('#noteInput').value = '';
+  renderTasks();
+});
+
+$('#addFree').addEventListener('click', () => {
+  const v = $('#noteInput').value.trim();
+  if (!v) return;
+  const arr = store.get('notes', []);
+  arr.push(v);
+  store.set('notes', arr);
+  $('#noteInput').value = '';
+  renderFree();
+});
+
+/* ================= 7. EXPENSES ================= */
+function renderExpenses(){
+  const list = store.get('expenses', []);
+  const el = $('#expList');
+  el.innerHTML = '';
+  let total = 0;
+
+  list.forEach((x, i) => {
+    total += x.amount;
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const txt = document.createElement('span');
+    txt.className = 'txt';
+    txt.textContent = '₹' + x.amount + (x.note ? ' — ' + x.note : '');
+
+    const del = document.createElement('button');
+    del.className = 'danger small';
+    del.textContent = '×';
+    del.addEventListener('click', () => {
+      const arr = store.get('expenses', []);
+      arr.splice(i, 1);
+      store.set('expenses', arr);
+      renderExpenses();
+    });
+
+    row.append(txt, del);
+    el.appendChild(row);
+  });
+
+  $('#expTotal').textContent = '₹' + total;
+}
+
+$('#expAdd').addEventListener('click', () => {
+  const amt = parseFloat($('#expAmt').value);
+  if (isNaN(amt) || amt <= 0) return;
+  const arr = store.get('expenses', []);
+  arr.push({ amount: amt, note: $('#expNote').value.trim() });
+  store.set('expenses', arr);
+  $('#expAmt').value = '';
+  $('#expNote').value = '';
+  renderExpenses();
+});
+
+/* ================= 8. IMAGE TOOL ================= */
+let imgBaseEl = null, imgSecondEl = null;
+const imgCanvas = $('#imgCanvas');
+const imgDownload = $('#imgDownload');
+
+$('#imgBase').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const im = new Image();
+  im.onload = () => { imgBaseEl = im; drawImage(); };
+  im.src = URL.createObjectURL(f);
+});
+
+$('#imgSecond').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const im = new Image();
+  im.onload = () => { imgSecondEl = im; };
+  im.src = URL.createObjectURL(f);
+});
+
+function drawImage(){
+  if (!imgBaseEl) { toast(m('noImage')); return; }
+
+  const wIn = $('#imgW').value ? parseInt($('#imgW').value, 10) : 0;
+  const hIn = $('#imgH').value ? parseInt($('#imgH').value, 10) : 0;
+
+  let W = wIn || imgBaseEl.naturalWidth;
+  let H = hIn || imgBaseEl.naturalHeight;
+  if (wIn && !hIn) H = Math.round(W * imgBaseEl.naturalHeight / imgBaseEl.naturalWidth);
+  if (!wIn && hIn) W = Math.round(H * imgBaseEl.naturalWidth / imgBaseEl.naturalHeight);
+  if (W < 1) W = 1;
+  if (H < 1) H = 1;
+
+  imgCanvas.width = W;
+  imgCanvas.height = H;
+  const ctx = imgCanvas.getContext('2d');
+
+  const scale = Math.max(W / imgBaseEl.naturalWidth, H / imgBaseEl.naturalHeight);
+  const sw = W / scale;
+  const sh = H / scale;
+  const sx = (imgBaseEl.naturalWidth - sw) / 2;
+  const sy = (imgBaseEl.naturalHeight - sh) / 2;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(imgBaseEl, sx, sy, sw, sh, 0, 0, W, H);
+
+  imgCanvas.style.display = 'block';
+  imgDownload.href = imgCanvas.toDataURL('image/png');
+  imgDownload.style.display = 'inline';
+}
+
+$('#imgApply').addEventListener('click', drawImage);
+
+$('#imgStack').addEventListener('click', () => {
+  if (!imgSecondEl) { toast(m('noSecond')); return; }
+  if (!imgCanvas.width) { toast(m('noImage')); return; }
+
+  const W = imgCanvas.width;
+  const h2 = Math.round(W * imgSecondEl.naturalHeight / imgSecondEl.naturalWidth);
+
+  const out = document.createElement('canvas');
+  out.width = W;
+  out.height = h2 + imgCanvas.height;
+  const ctx = out.getContext('2d');
+
+  ctx.drawImage(imgSecondEl, 0, 0, W, h2);
+  ctx.drawImage(imgCanvas, 0, h2);
+
+  imgCanvas.width = out.width;
+  imgCanvas.height = out.height;
+  imgCanvas.getContext('2d').drawImage(out, 0, 0);
+
+  imgCanvas.style.display = 'block';
+  imgDownload.href = imgCanvas.toDataURL('image/png');
+  imgDownload.style.display = 'inline';
+});
+
+/* ================= 9. TEXT & OCR ================= */
+const txtPad = $('#txtPad');
+
+function updateTextCount(){
+  const v = txtPad.value;
+  const words = v.trim() ? v.trim().split(/\s+/).length : 0;
+  $('#txtCount').textContent = v.length + ' ' + m('chars') + ' • ' + words + ' ' + m('words');
+}
+txtPad.addEventListener('input', updateTextCount);
+
+$('#tUpper').addEventListener('click', () => { txtPad.value = txtPad.value.toUpperCase(); updateTextCount(); });
+$('#tLower').addEventListener('click', () => { txtPad.value = txtPad.value.toLowerCase(); updateTextCount(); });
+$('#tTrim').addEventListener('click', () => {
+  txtPad.value = txtPad.value.split('\n').map(l => l.trim()).filter(l => l.length > 0).join('\n');
+  updateTextCount();
+});
+$('#tCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(txtPad.value); toast(m('copied')); } catch (e) {}
+});
+$('#tClear').addEventListener('click', () => { txtPad.value = ''; updateTextCount(); });
+
+$('#ocrGo').addEventListener('click', async () => {
+  const f = $('#ocrFile').files[0];
+  if (!f) return;
+  if (!window.Tesseract) { toast(m('ocrFail')); return; }
+
+  $('#ocrStatus').textContent = m('ocrWait');
+  $('#ocrOut').value = '';
+  try {
+    const { data } = await Tesseract.recognize(f, 'eng+hin', {
+      logger: x => {
+        if (x.status === 'recognizing text') {
+          $('#ocrStatus').textContent = Math.round(x.progress * 100) + '%';
+        }
+      }
+    });
+    $('#ocrOut').value = (data.text || '').trim();
+    $('#ocrStatus').textContent = '';
+  } catch (e) {
+    console.error(e);
+    $('#ocrStatus').textContent = m('ocrFail');
+  }
+});
+
+/* ================= 10. WEATHER ================= */
+const WMO = {
+  0:  { icon:'☀️', hi:'साफ़', en:'Clear' },
+  1:  { icon:'🌤', hi:'लगभग साफ़', en:'Mainly clear' },
+  2:  { icon:'⛅', hi:'आंशिक बादल', en:'Partly cloudy' },
+  3:  { icon:'☁️', hi:'बादल', en:'Overcast' },
+  45: { icon:'🌫', hi:'कोहरा', en:'Fog' },
+  48: { icon:'🌫', hi:'कोहरा', en:'Fog' },
+  51: { icon:'🌦', hi:'बूंदाबांदी', en:'Light drizzle' },
+  53: { icon:'🌦', hi:'बूंदाबांदी', en:'Drizzle' },
+  55: { icon:'🌦', hi:'तेज़ बूंदाबांदी', en:'Dense drizzle' },
+  61: { icon:'🌧', hi:'हल्की बारिश', en:'Slight rain' },
+  63: { icon:'🌧', hi:'बारिश', en:'Rain' },
+  65: { icon:'🌧', hi:'तेज़ बारिश', en:'Heavy rain' },
+  71: { icon:'🌨', hi:'हल्की बर्फ़', en:'Slight snow' },
+  73: { icon:'🌨', hi:'बर्फ़', en:'Snow' },
+  75: { icon:'❄️', hi:'तेज़ बर्फ़', en:'Heavy snow' },
+  80: { icon:'🌦', hi:'बारिश की बौछारें', en:'Rain showers' },
+  81: { icon:'🌦', hi:'बारिश की बौछारें', en:'Rain showers' },
+  82: { icon:'⛈', hi:'तेज़ बौछारें', en:'Violent showers' },
+  95: { icon:'⛈', hi:'आंधी-तूफ़ान', en:'Thunderstorm' },
+  96: { icon:'⛈', hi:'तूफ़ान + ओले', en:'Thunderstorm with hail' },
+  99: { icon:'⛈', hi:'तूफ़ान + ओले', en:'Thunderstorm with hail' }
+};
+
+async function fetchWeather(lat, lon, name){
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+    '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code' +
+    '&daily=temperature_2m_max,temperature_2m_min&timezone=auto';
+
+  const res = await fetch(url);
+  const d = await res.json();
+  const cur = d.current;
+  const wmo = WMO[cur.weather_code] || { icon:'🌡', hi:'अज्ञात', en:'Unknown' };
+
+  const hiLabel = LANG === 'hi' ? 'नमी' : 'Humidity';
+  const windLabel = LANG === 'hi' ? 'हवा' : 'Wind';
+  const maxLabel = LANG === 'hi' ? 'अधिकतम' : 'Max';
+  const minLabel = LANG === 'hi' ? 'न्यूनतम' : 'Min';
+
+  $('#wOut').innerHTML =
+    '<div class="card" style="margin:0">' +
+      '<div style="font-size:22px;font-weight:700">' + wmo.icon + ' ' + (name || '') + '</div>' +
+      '<div style="font-size:34px;font-weight:800;color:var(--accent)">' + cur.temperature_2m + '°C</div>' +
+      '<div style="margin-bottom:8px">' + (LANG === 'hi' ? wmo.hi : wmo.en) + '</div>' +
+      '<div class="hint" style="margin:0">' +
+        hiLabel + ': ' + cur.relative_humidity_2m + '% &nbsp;•&nbsp; ' +
+        windLabel + ': ' + cur.wind_speed_10m + ' km/h' +
+      '</div>' +
+      '<div class="hint" style="margin:4px 0 0">' +
+        maxLabel + ': ' + d.daily.temperature_2m_max[0] + '°C &nbsp;•&nbsp; ' +
+        minLabel + ': ' + d.daily.temperature_2m_min[0] + '°C' +
+      '</div>' +
+    '</div>';
+}
+
+$('#wSearch').addEventListener('click', async () => {
+  const city = $('#wCity').value.trim();
+  if (!city) return;
+  $('#wOut').innerHTML = '<div class="hint">...</div>';
+  try {
+    const g = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' +
+      encodeURIComponent(city) + '&count=1&language=en&format=json').then(r => r.json());
+    if (!g.results || !g.results.length) { toast(m('cityFail')); $('#wOut').innerHTML = ''; return; }
+    const p = g.results[0];
+    await fetchWeather(p.latitude, p.longitude, p.name + (p.country ? ', ' + p.country : ''));
+  } catch (e) {
+    toast(m('netFail'));
+    $('#wOut').innerHTML = '';
+  }
+});
+
+$('#wGeo').addEventListener('click', () => {
+  if (!navigator.geolocation) { toast(m('netFail')); return; }
+  $('#wOut').innerHTML = '<div class="hint">...</div>';
+  navigator.geolocation.getCurrentPosition(async pos => {
+    try { await fetchWeather(pos.coords.latitude, pos.coords.longitude, ''); }
+    catch (e) { toast(m('netFail')); $('#wOut').innerHTML = ''; }
+  }, () => { toast(m('netFail')); $('#wOut').innerHTML = ''; });
+});
+
+/* ================= 11. AGE & EMI ================= */
+$('#ageBtn').addEventListener('click', () => {
+  const val = $('#ageDob').value;
+  if (!val) return;
+  const dob = new Date(val);
+  const now = new Date();
+  if (dob > now) { $('#ageOut').textContent = '—'; return; }
+
+  let y = now.getFullYear() - dob.getFullYear();
+  let mo = now.getMonth() - dob.getMonth();
+  let d = now.getDate() - dob.getDate();
+  if (d < 0) { mo--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if (mo < 0) { y--; mo += 12; }
+
+  $('#ageOut').textContent = LANG === 'hi'
+    ? `${y} साल, ${mo} महीने, ${d} दिन`
+    : `${y} yrs, ${mo} mos, ${d} days`;
+});
+
+$('#emiBtn').addEventListener('click', () => {
+  const P = parseFloat($('#emiP').value);
+  const annualR = parseFloat($('#emiR').value);
+  const N = parseInt($('#emiN').value, 10);
+  if (!P || !N || P <= 0 || N <= 0 || isNaN(annualR) || annualR < 0) { $('#emiOut').textContent = '—'; return; }
+  const r = annualR / 12 / 100;
+  const emi = r === 0 ? P / N : (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
+  const total = emi * N;
+  const interest = total - P;
+
+  $('#emiOut').innerHTML = LANG === 'hi'
+    ? `मासिक EMI: ₹${Math.round(emi).toLocaleString('en-IN')}<br><span class="hint">कुल ब्याज: ₹${Math.round(interest).toLocaleString('en-IN')} • कुल भुगतान: ₹${Math.round(total).toLocaleString('en-IN')}</span>`
+    : `Monthly EMI: ₹${Math.round(emi).toLocaleString('en-IN')}<br><span class="hint">Total Interest: ₹${Math.round(interest).toLocaleString('en-IN')} • Total Payment: ₹${Math.round(total).toLocaleString('en-IN')}</span>`;
+});
+
+/* ================= 12. UNIT CONVERTER ================= */
+const UNIT_CATS = {
+  length: { hi:'लंबाई', en:'Length', units:{ 'm':1, 'km':1000, 'cm':0.01, 'mm':0.001, 'mi':1609.344, 'yd':0.9144, 'ft':0.3048, 'in':0.0254 } },
+  weight: { hi:'वज़न', en:'Weight', units:{ 'kg':1, 'g':0.001, 'mg':1e-6, 't':1000, 'lb':0.45359237, 'oz':0.028349523125 } },
+  area:   { hi:'क्षेत्र', en:'Area', units:{ 'm²':1, 'km²':1e6, 'cm²':1e-4, 'ha':10000, 'acre':4046.8564224, 'ft²':0.09290304 } },
+  volume: { hi:'आयतन', en:'Volume', units:{ 'L':1, 'mL':0.001, 'm³':1000, 'gal':3.785411784, 'qt':0.946352946 } },
+  speed:  { hi:'गति', en:'Speed', units:{ 'm/s':1, 'km/h':0.2777777778, 'mph':0.44704, 'knot':0.5144444444 } },
+  time:   { hi:'समय', en:'Time', units:{ 's':1, 'ms':0.001, 'min':60, 'h':3600, 'day':86400, 'week':604800 } },
+  data:   { hi:'डेटा', en:'Data', units:{ 'B':1, 'KB':1024, 'MB':1048576, 'GB':1073741824, 'TB':1099511627776 } },
+  temp:   { hi:'तापमान', en:'Temperature', special:true, units:{ '°C':1, '°F':1, 'K':1 } }
+};
+
+const unitCatSel  = $('#unitCat');
+const unitFromSel = $('#unitFrom');
+const unitToSel   = $('#unitTo');
+
+function renderUnitCats(){
+  const prev = unitCatSel.value || 'length';
+  unitCatSel.innerHTML = '';
+  Object.keys(UNIT_CATS).forEach(k => {
+    const o = document.createElement('option');
+    o.value = k;
+    o.textContent = UNIT_CATS[k][LANG] || UNIT_CATS[k].en;
+    unitCatSel.appendChild(o);
+  });
+  unitCatSel.value = UNIT_CATS[prev] ? prev : 'length';
+  renderUnitUnits();
+}
+
+function renderUnitUnits(){
+  const cat = UNIT_CATS[unitCatSel.value] || UNIT_CATS.length;
+  const keys = Object.keys(cat.units);
+  unitFromSel.innerHTML = '';
+  unitToSel.innerHTML = '';
+  keys.forEach(k => {
+    const o1 = document.createElement('option'); o1.value = k; o1.textContent = k;
+    const o2 = document.createElement('option'); o2.value = k; o2.textContent = k;
+    unitFromSel.appendChild(o1);
+    unitToSel.appendChild(o2);
+  });
+  unitFromSel.value = keys[0];
+  unitToSel.value = keys[Math.min(1, keys.length - 1)];
+  updateUnit();
+}
+
+function tempToC(v, u){ return u === '°C' ? v : u === '°F' ? (v - 32) * 5 / 9 : v - 273.15; }
+function cToTemp(c, u){ return u === '°C' ? c : u === '°F' ? c * 9 / 5 + 32 : c + 273.15; }
+
+function updateUnit(){
+  const cat = UNIT_CATS[unitCatSel.value];
+  const val = parseFloat($('#unitVal').value);
+  const from = unitFromSel.value;
+  const to = unitToSel.value;
+  if (isNaN(val)) { $('#unitOut').textContent = '—'; return; }
+  const res = cat.special ? cToTemp(tempToC(val, from), to) : val * cat.units[from] / cat.units[to];
+  $('#unitOut').textContent = parseFloat(res.toPrecision(10)) + ' ' + to;
+}
+
+unitCatSel.addEventListener('change', renderUnitUnits);
+[unitFromSel, unitToSel].forEach(s => s.addEventListener('change', updateUnit));
+$('#unitVal').addEventListener('input', updateUnit);
+
+/* ================= 13. CLIPBOARD ================= */
+function renderClips(){
+  const list = store.get('clips', []);
+  const el = $('#clipList');
+  el.innerHTML = '';
+  if (!list.length) { el.innerHTML = '<div class="empty">' + m('empty') + '</div>'; return; }
+
+  list.forEach((c, i) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const txt = document.createElement('span');
+    txt.className = 'txt';
+    txt.textContent = c;
+
+    const copy = document.createElement('button');
+    copy.className = 'ghost small';
+    copy.textContent = m('copy');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(c); toast(m('copied')); } catch (e) {}
+    });
+
+    const del = document.createElement('button');
+    del.className = 'danger small';
+    del.textContent = '×';
+    del.addEventListener('click', () => {
+      const arr = store.get('clips', []);
+      arr.splice(i, 1);
+      store.set('clips', arr);
+      renderClips();
+    });
+
+    row.append(txt, copy, del);
+    el.appendChild(row);
+  });
+}
+
+$('#clipRead').addEventListener('click', async () => {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!text) return;
+    const arr = store.get('clips', []);
+    arr.unshift(text);
+    store.set('clips', arr.slice(0, 50));
+    renderClips();
+  } catch (e) { toast(m('clipFail')); }
+});
+
+$('#clipManualAdd').addEventListener('click', () => {
+  const v = $('#clipManual').value.trim();
+  if (!v) return;
+  const arr = store.get('clips', []);
+  arr.unshift(v);
+  store.set('clips', arr.slice(0, 50));
+  $('#clipManual').value = '';
+  renderClips();
+});
+
+/* ================= 14. VOICE RECORDER ================= */
+let mediaRec = null, recChunks = [], recStream = null, recCount = 0;
+
+$('#recStart').addEventListener('click', async () => {
+  try {
+    recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRec = new MediaRecorder(recStream);
+    recChunks = [];
+    mediaRec.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+    mediaRec.onstop = () => {
+      const blob = new Blob(recChunks, { type: mediaRec.mimeType || 'audio/webm' });
+      addRecording(blob);
+      if (recStream) recStream.getTracks().forEach(t => t.stop());
+      recStream = null;
+    };
+    mediaRec.start();
+    $('#recStart').disabled = true;
+    $('#recStop').disabled = false;
+  } catch (e) { toast(m('micFail')); }
+});
+
+$('#recStop').addEventListener('click', () => {
+  if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+  $('#recStart').disabled = false;
+  $('#recStop').disabled = true;
+});
+
+function addRecording(blob){
+  recCount++;
+  const url = URL.createObjectURL(blob);
+  const row = document.createElement('div');
+  row.className = 'item';
+  row.style.flexWrap = 'wrap';
+
+  const label = document.createElement('span');
+  label.className = 'txt';
+  label.textContent = m('rec') + ' ' + recCount;
+
+  const audio = document.createElement('audio');
+  audio.controls = true;
+  audio.src = url;
+  audio.style.height = '36px';
+
+  const dl = document.createElement('a');
+  dl.href = url;
+  dl.download = 'ajubag-rec-' + recCount + '.webm';
+  const dlBtn = document.createElement('button');
+  dlBtn.className = 'ghost small';
+  dlBtn.textContent = m('download');
+  dl.appendChild(dlBtn);
+
+  row.append(label, audio, dl);
+  $('#recList').appendChild(row);
+}
+
+/* ================= 15. TIME TOOLS ================= */
+const CLOCKS = [
+  { city:'Delhi',    tz:'Asia/Kolkata' },
+  { city:'London',   tz:'Europe/London' },
+  { city:'New York', tz:'America/New_York' },
+  { city:'Tokyo',    tz:'Asia/Tokyo' }
+];
+
+function renderClocks(){
+  const el = $('#clockList');
+  el.innerHTML = '';
+  CLOCKS.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'clock';
+    const name = document.createElement('span');
+    name.textContent = c.city;
+    const time = document.createElement('span');
+    time.className = 't';
+    time.dataset.tz = c.tz;
+    row.append(name, time);
+    el.appendChild(row);
+  });
+  tickClocks();
+}
+
+function tickClocks(){
+  $$('#clockList .t').forEach(el => {
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: el.dataset.tz, hour:'2-digit', minute:'2-digit', hour12:false
+      }).format(new Date());
+    } catch (e) { el.textContent = '--:--'; }
+  });
+}
+setInterval(tickClocks, 1000);
+
+let swStartTs = 0, swElapsed = 0, swTimer = null, swRunning = false;
+const swDisplay = $('#swDisplay');
+
+function swFormat(ms){
+  const mins = Math.floor(ms / 60000);
+  const secs = Math.floor((ms % 60000) / 1000);
+  const cs   = Math.floor((ms % 1000) / 10);
+  return String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0') + '.' + String(cs).padStart(2,'0');
+}
+function swRender(){ swDisplay.textContent = swFormat(swElapsed + (swRunning ? Date.now() - swStartTs : 0)); }
+
+$('#swStart').addEventListener('click', () => {
+  if (swRunning) {
+    swElapsed += Date.now() - swStartTs;
+    swRunning = false;
+    clearInterval(swTimer); swTimer = null;
+    $('#swStart').textContent = m('start');
+  } else {
+    swStartTs = Date.now();
+    swRunning = true;
+    swTimer = setInterval(swRender, 31);
+    $('#swStart').textContent = m('stop');
+  }
+  swRender();
+});
+
+$('#swReset').addEventListener('click', () => {
+  swRunning = false; swElapsed = 0;
+  clearInterval(swTimer); swTimer = null;
+  $('#swStart').textContent = m('start');
+  swDisplay.textContent = '00:00.00';
+});
+
+/* ================= 16. PASSWORD GENERATOR ================= */
+const pwLen = $('#pwLen');
+pwLen.addEventListener('input', () => { $('#pwLenVal').textContent = pwLen.value; });
+
+function randomChars(n, pool){
+  const out = [];
+  const arr = new Uint32Array(n);
+  crypto.getRandomValues(arr);
+  for (let i = 0; i < n; i++) out.push(pool[arr[i] % pool.length]);
+  return out;
+}
+
+$('#pwGen').addEventListener('click', () => {
+  const len = parseInt(pwLen.value, 10);
+  let pool = 'abcdefghijklmnopqrstuvwxyz';
+  if ($('#pwUp').checked)  pool += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if ($('#pwNum').checked) pool += '0123456789';
+  if ($('#pwSym').checked) pool += '!@#$%^&*()-_=+[]{};:,.?/';
+  $('#pwOut').textContent = randomChars(len, pool).join('');
+});
+
+$('#pwCopy').addEventListener('click', async () => {
+  const v = $('#pwOut').textContent;
+  if (!v || v === '—') return;
+  try { await navigator.clipboard.writeText(v); toast(m('copied')); } catch (e) {}
+});
+
+/* ================= 17. CURRENCY ================= */
+const RATES = {
+  USD:1, INR:84.5, EUR:0.92, GBP:0.79, JPY:157, CNY:7.2, AED:3.67, SAR:3.75,
+  CAD:1.37, AUD:1.51, PKR:278, BDT:117, NPR:135, LKR:300, RUB:88, KRW:1380,
+  SGD:1.35, MYR:4.7, THB:36, ZAR:18.5, BRL:5.4, MXN:18.2, TRY:34
+};
+
+const curFromSel = $('#curFrom');
+const curToSel   = $('#curTo');
+
+function renderCurrency(){
+  const codes = Object.keys(RATES);
+  curFromSel.innerHTML = '';
+  curToSel.innerHTML = '';
+  codes.forEach(c => {
+    const a = document.createElement('option'); a.value = c; a.textContent = c;
+    const b = document.createElement('option'); b.value = c; b.textContent = c;
+    curFromSel.appendChild(a);
+    curToSel.appendChild(b);
+  });
+  curFromSel.value = 'USD';
+  curToSel.value = 'INR';
+  updateCurrency();
+}
+
+function updateCurrency(){
+  const amt = parseFloat($('#curAmt').value);
+  if (isNaN(amt)) { $('#curOut').textContent = '—'; return; }
+  const res = amt / RATES[curFromSel.value] * RATES[curToSel.value];
+  $('#curOut').textContent = res.toFixed(2) + ' ' + curToSel.value;
+}
+
+[curFromSel, curToSel].forEach(s => s.addEventListener('change', updateCurrency));
+$('#curAmt').addEventListener('input', updateCurrency);
+
+/* ================= SETTINGS & INIT ================= */
+$('#langSel').addEventListener('change', e => applyLang(e.target.value));
+$('#themeSel').addEventListener('change', e => applyTheme(e.target.value));
+
+applyLang(store.get('lang', 'hi'));
+applyTheme(store.get('theme', 'dark'));
+renderCurrency();
+renderExpenses();
+renderView('home');
+</script>
+</body>
+</html>
